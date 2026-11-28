@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "nazk.calculator-in-menu",
-  "name": "Calc in Menu",
+  "name": "Calculator in Menu",
   "version": "1.0.0",
   "author": "nazk2",
   "license": "MIT",
-  "description": "The Omarchy command menu with a built-in expression calculator: type an arithmetic expression in the search and get the result, Enter to copy.",
+  "description": "Quick inline calculator right inside the Omarchy command menu. Type a math expression in the search line and evaluate it instantly without opening a separate app — the result appears inline, Enter copies it. Supports + - * / % ^, parentheses, decimal comma.",
   "kinds": [
     "menu",
     "bar-widget"
@@ -16,7 +16,7 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "Calc in Menu",
+    "displayName": "Calculator in Menu",
     "description": "Launches the Omarchy command menu with the built-in expression calculator",
     "category": "Compositor",
     "allowMultiple": false

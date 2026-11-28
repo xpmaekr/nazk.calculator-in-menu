@@ -1,4 +1,4 @@
-# Calc in Menu
+# Calculator in Menu
 
 An [Omarchy](https://omarchy.org/) shell plugin: the Omarchy command menu with
 a **built-in expression calculator**. Open the menu from the bar icon (or your
@@ -20,7 +20,7 @@ clipboard. Everything else works like the built-in Omarchy menu.
 omarchy plugin add https://github.com/xpmaekr/nazk.calculator-in-menu
 ```
 
-Then add the **Calc in Menu** bar widget (it replaces the built-in menu
+Then add the **Calculator in Menu** bar widget (it replaces the built-in menu
 button), for example:
 
 ```bash
