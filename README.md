@@ -17,27 +17,27 @@ clipboard. Everything else works like the built-in Omarchy menu.
 ## Install
 
 ```bash
-omarchy plugin add https://github.com/xpmaekr/nazk.calc-in-menu
+omarchy plugin add https://github.com/xpmaekr/nazk.calculator-in-menu
 ```
 
 Then add the **Calc in Menu** bar widget (it replaces the built-in menu
 button), for example:
 
 ```bash
-omarchy bar put nazk.calc-in-menu --section left
+omarchy bar put nazk.calculator-in-menu --section left
 ```
 
 Or open the menu directly:
 
 ```bash
-omarchy-shell shell toggle nazk.calc-in-menu '{"menu":"root"}'
+omarchy-shell shell toggle nazk.calculator-in-menu '{"menu":"root"}'
 ```
 
 ## Removal
 
 ```bash
-omarchy bar remove nazk.calc-in-menu
-omarchy plugin remove nazk.calc-in-menu
+omarchy bar remove nazk.calculator-in-menu
+omarchy plugin remove nazk.calculator-in-menu
 ```
 
 If you replaced the built-in menu with this plugin, re-enable the built-in
