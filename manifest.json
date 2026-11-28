@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nazk.calc-in-menu",
+  "name": "Calc in Menu",
+  "version": "1.0.0",
+  "author": "nazk2",
+  "license": "MIT",
+  "description": "The Omarchy command menu with a built-in expression calculator: type an arithmetic expression in the search and get the result, Enter to copy.",
+  "kinds": [
+    "menu",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "menu": "Menu.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Calc in Menu",
+    "description": "Launches the Omarchy command menu with the built-in expression calculator",
+    "category": "Compositor",
+    "allowMultiple": false
+  },
+  "omarchy": {
+    "clonedFrom": "omarchy.menu"
+  }
+}
