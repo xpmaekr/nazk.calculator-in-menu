@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "nazk.calculator-in-menu",
   "name": "Calculator in Menu",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "nazk2",
   "license": "MIT",
   "description": "Quick inline calculator right inside the Omarchy command menu. Type a math expression in the search line and evaluate it instantly without opening a separate app — the result appears inline, Enter copies it. Supports + - * / % ^, parentheses, decimal comma.",
