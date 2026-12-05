@@ -753,16 +753,38 @@ Item {
   function calcLooksLike(query) {
     var text = String(query || "").trim()
     if (!text) return false
-    // Only digits, decimal separators, parentheses, operators and spaces.
-    if (!/^[0-9.,()+\-*/^% ]+$/.test(text)) return false
-    return /[+\-*/^%]/.test(text)
+    // Digits, decimal separators, parentheses, operators, spaces and
+    // function/constant names ("sin(pi/4)", "atan2(1;1)", "sqrt(2)*abs(-3)").
+    if (!/^[0-9a-zA-Z.,;()+\-*/^% ]+$/.test(text)) return false
+    return /[+\-*/^%]|\(/.test(text)
   }
 
   function calcEval(expr) {
-    // Recursive-descent parser over + - * / % ^ with parentheses, unary minus
-    // and a comma accepted as the decimal separator. No eval().
+    // Recursive-descent parser over + - * / % ^ with parentheses, unary minus,
+    // a comma accepted as the decimal separator, math functions and constants.
+    // No eval(). Arguments of multi-argument functions are separated by ";"
+    // ("atan2(1;1)") so the decimal comma stays unambiguous.
     var src = String(expr).replace(/,/g, ".")
     var pos = 0
+
+    // Trig works in radians; deg() converts degrees ("sin(deg(90))").
+    var calcConsts = { pi: Math.PI, e: Math.E, tau: 2 * Math.PI }
+    var calcFuncs = {
+      sin: Math.sin, cos: Math.cos, tan: Math.tan,
+      asin: Math.asin, acos: Math.acos, atan: Math.atan, atan2: Math.atan2,
+      deg: function (d) { return d * Math.PI / 180 },
+      sqrt: Math.sqrt, cbrt: Math.cbrt, abs: Math.abs,
+      exp: Math.exp, ln: Math.log, log: Math.log10, log2: Math.log2,
+      floor: Math.floor, ceil: Math.ceil, round: Math.round,
+      min: Math.min, max: Math.max, pow: Math.pow,
+      hypot: Math.hypot, sign: Math.sign, fact: function (n) {
+        n = Math.round(n)
+        if (n < 0 || n > 170) return NaN
+        var r = 1
+        for (var k = 2; k <= n; k++) r *= k
+        return r
+      }
+    }
 
     function skip() {
       while (pos < src.length && src.charAt(pos) === " ") pos++
@@ -821,6 +843,26 @@ Item {
         return value
       }
       var start = pos
+      // Function or constant name?
+      if (/[a-zA-Z]/.test(src.charAt(pos))) {
+        while (pos < src.length && /[a-zA-Z0-9_]/.test(src.charAt(pos))) pos++
+        var name = src.slice(start, pos)
+        if (name in calcConsts) return calcConsts[name]
+        if (!(name in calcFuncs)) throw "unknown name: " + name
+        skip()
+        if (src.charAt(pos) !== "(") throw "expected ( after " + name
+        pos++
+        var args = []
+        for (;;) {
+          args.push(parseExpr())
+          skip()
+          if (src.charAt(pos) === ";") { pos++; continue }
+          break
+        }
+        if (src.charAt(pos) !== ")") throw "unbalanced parentheses"
+        pos++
+        return calcFuncs[name].apply(null, args)
+      }
       while (pos < src.length && /[0-9.]/.test(src.charAt(pos))) pos++
       if (start === pos) throw "not a number"
       var num = parseFloat(src.slice(start, pos))

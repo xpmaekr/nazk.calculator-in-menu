@@ -11,8 +11,13 @@ clipboard. Everything else works like the built-in Omarchy menu.
 - Type an expression instead of a search term: `8+1`, `(2+3)*4`, `2^10`,
   `15%4`, `3,5*2` (comma accepted as the decimal separator).
 - The row shows the answer: `8+1 = 9` — **Enter to copy**.
-- Supported: `+ - * / % ^`, parentheses, unary minus. Evaluated by a
-  recursive-descent parser inside the plugin — no `eval()`, no shell.
+- Supported: `+ - * / % ^`, parentheses, unary minus, and math functions and
+  constants: `sin cos tan asin acos atan atan2 deg sqrt cbrt abs exp ln log
+  log2 floor ceil round min max pow hypot sign fact`, `pi`, `e`, `tau`.
+  Trig is in radians — `sin(deg(90)) = 1`; multi-argument functions separate
+  arguments with `;` (`atan2(1;1)`), since the comma is the decimal
+  separator. Evaluated by a recursive-descent parser inside the plugin —
+  no `eval()`, no shell.
 
 ## Install
 
