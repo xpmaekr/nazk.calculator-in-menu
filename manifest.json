@@ -2,18 +2,20 @@
   "schemaVersion": 1,
   "id": "nazk.calculator-in-menu",
   "name": "Calculator in Menu",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": "nazk2",
   "license": "MIT",
-  "description": "Quick inline calculator right inside the Omarchy command menu. Type a math expression in the search line and evaluate it instantly without opening a separate app — the result appears inline, Enter copies it. Supports + - * / % ^, parentheses, decimal comma, math functions and constants: sin cos tan asin acos atan atan2 deg sqrt cbrt abs exp ln log log2 floor ceil round min max pow hypot sign fact, pi e tau.",
+  "description": "Quick inline calculator right inside the Omarchy command menu, plus a service bridge other menu plugins can call. Type a math expression in the search line and evaluate it instantly without opening a separate app — the result appears inline, Enter copies it. Supports + - * / % ^, parentheses, decimal comma, math functions and constants: sin cos tan asin acos atan atan2 deg sqrt cbrt abs exp ln log log2 floor ceil round min max pow hypot sign fact, pi e tau.",
   "kinds": [
     "menu",
-    "bar-widget"
+    "bar-widget",
+    "service"
   ],
   "keepLoaded": true,
   "entryPoints": {
     "menu": "Menu.qml",
-    "barWidget": "BarWidget.qml"
+    "barWidget": "BarWidget.qml",
+    "service": "Service.qml"
   },
   "barWidget": {
     "displayName": "Calculator in Menu",
